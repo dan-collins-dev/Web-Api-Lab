@@ -91,7 +91,7 @@ To run the Svelte app, first switch to the `svelte-frontend` branch by running t
 git checkout svelte-frontend
 ```
 
-Follow the same steps to run the Web API. After starting the server, open a new terminal in the root directory of the project and run the following commands to start the React app.
+Follow the same steps to run the Web API. After starting the server, open a new terminal in the root directory of the project and run the following commands to start the Svelte app.
 
 ```bash
 cd WebApiLab.Web/
