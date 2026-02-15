@@ -33,12 +33,3 @@
     <h1>Fetched Data:</h1>
     <pre>{JSON.stringify(data, null, 2)}</pre>
 {/if}
-
-<!-- {#await fetchData()}
-    <div>Loading</div>
-{:then data}
-    <h1>Fetched Data:</h1>
-    <pre>{JSON.stringify(data, null, 2)}</pre>
-{:catch err}
-    <div>Error: {error}</div>
-{/await} -->
