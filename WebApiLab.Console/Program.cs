@@ -4,7 +4,8 @@ using WebApiLab.Console.Models;
 HttpClient client = new HttpClient();
 client.BaseAddress = new Uri("http://localhost:5200");
 
-HttpResponseMessage res = await client.GetAsync("/people");
+// HttpResponseMessage res = await client.GetAsync("/people");
+HttpResponseMessage res = await client.GetAsync("/api/People");
 
 
 if (res.IsSuccessStatusCode)

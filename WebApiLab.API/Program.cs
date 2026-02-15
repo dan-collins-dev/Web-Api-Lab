@@ -8,6 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+builder.Services.AddControllers();
 
 var app = builder.Build();
 
@@ -32,5 +33,7 @@ app.UseHttpsRedirection();
 app.MapGet("/people", () => jsonData)
     .WithName("GetPeople")
     .Produces<List<Person>>(StatusCodes.Status200OK);
+
+app.MapControllers();
 
 app.Run();
