@@ -9,13 +9,22 @@ builder.Services.AddOpenApi();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddControllers();
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.AllowAnyOrigin()
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
 
 var app = builder.Build();
 
 string jsonFile = File.ReadAllText("./Resources/64KB.json");
 var jsonData = JsonSerializer.Deserialize<List<Person>>(
     jsonFile,
-    new JsonSerializerOptions { PropertyNameCaseInsensitive = true }  
+    new JsonSerializerOptions { PropertyNameCaseInsensitive = true }
 );
 
 
@@ -35,5 +44,7 @@ app.MapGet("/people", () => jsonData)
     .Produces<List<Person>>(StatusCodes.Status200OK);
 
 app.MapControllers();
+
+app.UseCors();
 
 app.Run();
